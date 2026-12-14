@@ -1,0 +1,46 @@
+<nav class="navbar navbar-dark px-4 topbar">
+  <span class="navbar-brand mb-0 h1 text-secondary">Dashboard</span>
+  <button class="btn btn-link text-light text-decoration-none" (click)="logout()">Sign Out</button>
+</nav>
+
+<div class="container-fluid px-5 py-4">
+  <p *ngIf="loading">Loading...</p>
+  <p class="text-danger" *ngIf="error">{{ error }}</p>
+
+  <ng-container *ngIf="!loading && !error">
+    <h2 class="mb-3">Overview</h2>
+    <div class="row g-4 mb-4">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">Donut Chart</div>
+          <div class="card-body chart-box">
+            <canvas baseChart [data]="donutData" [options]="donutOptions" type="doughnut"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">Bar Chart</div>
+          <div class="card-body chart-box">
+            <canvas baseChart [data]="barData" [options]="barOptions" type="bar"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="mb-3">User List</h2>
+    <table class="table table-bordered bg-white">
+      <thead>
+        <tr><th>#</th><th>First Name</th><th>Last Name</th><th>User Name</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of users; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ u.firstName }}</td>
+          <td>{{ u.lastName }}</td>
+          <td>{{ u.username }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-container>
+</div>

@@ -1,0 +1,18 @@
+<div class="login-page">
+  <div class="card login-card">
+    <div class="card-header text-center">Sign in to your dashboard</div>
+    <div class="card-body p-4">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <input class="form-control mb-3" formControlName="username" placeholder="Username"
+               [class.is-invalid]="form.controls.username.touched && form.controls.username.invalid" />
+        <input class="form-control mb-3" type="password" formControlName="password" placeholder="Password"
+               [class.is-invalid]="form.controls.password.touched && form.controls.password.invalid" />
+        <div class="text-danger mb-2" *ngIf="error">{{ error }}</div>
+        <button class="btn btn-primary text-uppercase fw-bold px-4" type="submit"
+                [disabled]="form.invalid || loading">
+          {{ loading ? 'Signing in...' : 'Sign in' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

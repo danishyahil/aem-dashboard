@@ -1,0 +1,12 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-card {
+  width: 400px;
+  max-width: 90%;
+  .card-header { background: #f5f5f5; font-size: 1.1rem; }
+}
+.btn-primary { background: #0072d6; border-color: #0072d6; }
